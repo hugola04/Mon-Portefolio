@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="sombre">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <button class="bouton-theme" id="bouton-theme" type="button" role="switch"
+                aria-label="Mode clair" aria-checked="false" title="Activer le mode clair" hidden>
+            <span class="theme-icones" aria-hidden="true">
+                <svg class="icone-soleil" viewBox="0 0 24 24" width="16" height="16" focusable="false">
+                    <circle cx="12" cy="12" r="3.5"></circle>
+                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path>
+                </svg>
+                <svg class="icone-lune" viewBox="0 0 24 24" width="16" height="16" focusable="false">
+                    <path d="M20.5 13.1A8.5 8.5 0 0 1 10.9 3.5a8.5 8.5 0 1 0 9.6 9.6Z"></path>
+                </svg>
+            </span>
+            <span id="libelle-theme">Sombre</span>
+        </button>
+        <h1 data-entree>Mon portfolio</h1>
+        <nav aria-label="Navigation principale">
+            <a href="#a-propos" data-entree data-delai="60">À propos</a>
+            <a href="#competences" data-entree data-delai="120">Compétences</a>
+            <a href="#projets" data-entree data-delai="180">Projets</a>
+            <a href="#contact" data-entree data-delai="240">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="a-propos" data-entree>
+            <h2>À propos</h2>
+            <p>Remplace ce texte par une présentation de toi.</p>
+        </section>
+
+        <section id="competences" data-entree data-delai="80">
+            <h2>Compétences</h2>
+            <ul>
+                <li data-entree data-delai="120">HTML</li>
+                <li data-entree data-delai="180">CSS</li>
+                <li data-entree data-delai="240">Go</li>
+            </ul>
+        </section>
+
+        <section id="projets" data-entree>
+            <h2>Projets</h2>
+
+            <div class="carrousel" id="carrousel-projets" role="region"
+                 aria-label="Mes projets" aria-roledescription="carrousel" tabindex="0">
+                <div class="diapositives-projets">
+                    <article class="carte-projet" id="projet-sombre-obscur"
+                             role="group" aria-roledescription="diapositive" aria-label="1 sur 3">
+                        <div class="entete-projet">
+                            <p class="projet-technos">Go · RPG · Terminal</p>
+                            <span class="statut-projet">Réalisé</span>
+                        </div>
+                        <h3>Sombre Obscur — Projet Red</h3>
+                        <p>
+                            Mon premier jeu vidéo, développé en équipe et entièrement en Go.
+                            Ce RPG jouable dans le terminal propose quatre classes,
+                            quatre mondes, des combats au tour par tour, un inventaire
+                            et une forge pour améliorer son équipement.
+                        </p>
+                    </article>
+
+                    <article class="carte-projet" id="projet-go-reloaded"
+                             role="group" aria-roledescription="diapositive" aria-label="2 sur 3">
+                        <div class="entete-projet">
+                            <p class="projet-technos">Go · Texte · Fichiers</p>
+                            <span class="statut-projet">Réalisé</span>
+                        </div>
+                        <h3>Go Reloaded</h3>
+                        <p>
+                            Un outil en Go pour transformer le contenu d’un fichier texte.
+                            Les conversions binaires et hexadécimales ainsi que la gestion
+                            de la ponctuation sont déjà développées. Le projet vise aussi
+                            à corriger la casse, les guillemets et les articles anglais.
+                        </p>
+                    </article>
+
+                    <article class="carte-projet" id="projet-ninja-swap"
+                             role="group" aria-roledescription="diapositive" aria-label="3 sur 3">
+                        <div class="entete-projet">
+                            <p class="projet-technos">Go · Algorithmes · Tri</p>
+                            <span class="statut-projet">Réalisé</span>
+                        </div>
+                        <h3>Ninja Swap</h3>
+                        <p>
+                            Un projet d’algorithmique en Go dont l’objectif est de trier
+                            des nombres à l’aide de deux piles et d’un ensemble limité
+                            d’opérations. Le travail porte sur la comparaison des stratégies
+                            et la réduction du nombre de déplacements.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="commandes-carrousel" hidden>
+                    <button class="fleche-projet" id="projet-precedent" type="button"
+                            aria-label="Projet précédent" aria-controls="carrousel-projets">←</button>
+
+                    <div class="position-carrousel">
+                        <p id="compteur-projets" role="status" aria-live="polite" aria-atomic="true">
+                            Projet 1 sur 3
+                        </p>
+                        <div class="points-carrousel" role="group" aria-label="Choisir un projet">
+                            <button class="point-projet" type="button" aria-current="true"
+                                    aria-label="Afficher Sombre Obscur" aria-controls="projet-sombre-obscur"></button>
+                            <button class="point-projet" type="button"
+                                    aria-label="Afficher Go Reloaded" aria-controls="projet-go-reloaded"></button>
+                            <button class="point-projet" type="button"
+                                    aria-label="Afficher Ninja Swap" aria-controls="projet-ninja-swap"></button>
+                        </div>
+                    </div>
+
+                    <button class="fleche-projet" id="projet-suivant" type="button"
+                            aria-label="Projet suivant" aria-controls="carrousel-projets">→</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" data-entree>
+            <h2>Contact</h2>
+            <p class="aide-formulaire">
+                Remplis le formulaire : ton application e-mail s’ouvrira avec le message prêt à envoyer.
+            </p>
+            <form class="formulaire-contact" id="formulaire-contact">
+                <label class="champ-contact">
+                    Ton nom
+                    <input type="text" name="nom" autocomplete="name" required>
+                </label>
+                <label class="champ-contact">
+                    Ton adresse e-mail
+                    <input type="email" name="email" autocomplete="email" required>
+                </label>
+                <label class="champ-contact">
+                    Ton message
+                    <textarea name="message" rows="6" required></textarea>
+                </label>
+                <button class="bouton-contact" type="submit">Préparer l’e-mail</button>
+            </form>
+            <p class="email-contact">
+                Ou écris-moi directement :
+                <a href="mailto:laude.hugo.hl@gmail.com">laude.hugo.hl@gmail.com</a>
+            </p>
+        </section>
+
+        <section id="cv" data-entree>
+            <h2>Mes CV</h2>
+            <p class="aide-cv">Choisis la version qui te convient.</p>
+            <div class="liens-cv">
+                <a class="lien-cv" href="./CV_Hugo_Laude_Gamifi%C3%A9e.pdf" download>
+                    Télécharger le CV gamifié (PDF)
+                </a>
+                <a class="lien-cv" href="./CV%20Hugo%20LAUDE-1.pdf" download>
+                    Télécharger le CV classique (PDF)
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer data-entree>
+        <p>Mon site — 2026</p>
+        <p class="compteur-visites" id="compteur-visites" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Visites sur ce navigateur</span>
+            <strong id="nombre-visites">0</strong>
+        </p>
+    </footer>
+    <script src="./script.js"></script>
+</body>
+</html>

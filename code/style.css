@@ -1,0 +1,705 @@
+/* Définit les couleurs et les ombres utilisées par le thème sombre. */
+:root {
+    color-scheme: dark;
+    --fond: #0b0e14;
+    --carte: #141820;
+    --texte: #f4f6f0;
+    --secondaire: #a8b0be;
+    --accent: #c1f76b;
+    --bordure: #2b313c;
+    --sur-accent: #0b0e14;
+    --accent-survol: #d4ff95;
+    --fond-apropos: #151e18;
+    --bordure-apropos: #384c30;
+    --fond-badge: #202a1b;
+    --bordure-badge: #3b4d2e;
+    --fond-en-cours: #342b17;
+    --bordure-en-cours: #63502b;
+    --texte-en-cours: #ffd98a;
+    --ombre-bouton: 0 8px 28px rgb(0 0 0 / 25%);
+}
+
+/* Remplace les couleurs du thème lorsque le mode clair est activé. */
+:root[data-theme="clair"] {
+    color-scheme: light;
+    --fond: #f6f7f2;
+    --carte: #ffffff;
+    --texte: #17201b;
+    --secondaire: #526156;
+    --accent: #39721f;
+    --bordure: #d8dfd5;
+    --sur-accent: #ffffff;
+    --accent-survol: #2e5d18;
+    --fond-apropos: #edf4e7;
+    --bordure-apropos: #c5d7b7;
+    --fond-badge: #e8f1df;
+    --bordure-badge: #c5d7b7;
+    --fond-en-cours: #fff3d6;
+    --bordure-en-cours: #e7cf8b;
+    --texte-en-cours: #795100;
+    --ombre-bouton: 0 8px 28px rgb(23 32 27 / 10%);
+}
+
+/* Applique les réglages de base à toute la page. */
+* {
+    box-sizing: border-box;
+}
+
+/* Configure le défilement et l'apparence générale du contenu. */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.7;
+}
+
+/* Centre l'en-tête et réserve de l'espace au bouton de thème fixe. */
+header {
+    max-width: 1100px;
+    margin: auto;
+    padding: 104px 24px 40px;
+}
+
+/* Présente le bouton de changement de thème en haut à droite. */
+.bouton-theme {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 14px 8px 8px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 50px;
+    box-shadow: var(--ombre-bouton);
+    color: var(--texte);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.bouton-theme:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.bouton-theme:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+#libelle-theme {
+    min-width: 54px;
+    text-align: left;
+}
+
+/* Dessine le curseur et les icônes du commutateur de thème. */
+.theme-icones {
+    position: relative;
+    width: 64px;
+    height: 32px;
+    background: var(--fond);
+    border: 1px solid var(--bordure);
+    border-radius: 50px;
+}
+
+.theme-icones::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 26px;
+    height: 26px;
+    background: var(--accent);
+    border-radius: 50%;
+    transform: translateX(32px);
+    transition: transform 0.25s;
+}
+
+.theme-icones svg {
+    position: absolute;
+    top: 7px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.icone-soleil {
+    left: 7px;
+    color: var(--secondaire);
+}
+
+.icone-lune {
+    right: 7px;
+    color: var(--sur-accent);
+}
+
+/* Adapte la position du curseur et les icônes en mode clair. */
+:root[data-theme="clair"] .theme-icones::before {
+    transform: translateX(0);
+}
+
+:root[data-theme="clair"] .icone-soleil {
+    color: var(--sur-accent);
+}
+
+:root[data-theme="clair"] .icone-lune {
+    color: var(--secondaire);
+}
+
+/* Met en forme le titre principal et son point d'accentuation. */
+h1 {
+    margin: 0 0 28px;
+    font-size: clamp(2.25rem, 8vw, 6.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.06em;
+}
+
+h1::after {
+    content: ".";
+    color: var(--accent);
+}
+
+/* Affiche les liens de navigation sous forme de boutons. */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav a {
+    padding: 10px 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 50px;
+    color: var(--texte);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+nav a:hover {
+    background: var(--carte);
+    border-color: var(--accent);
+}
+
+nav a:last-child {
+    background: var(--accent);
+    color: var(--sur-accent);
+    font-weight: 700;
+}
+
+nav a:last-child:hover {
+    background: var(--accent-survol);
+}
+
+/* Organise le contenu principal en deux colonnes de sections. */
+main {
+    max-width: 1100px;
+    margin: 0 auto 64px;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    counter-reset: rubrique;
+}
+
+/* Donne aux sections leur apparence de cartes numérotées. */
+section {
+    min-width: 0;
+    padding: 32px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 22px;
+    scroll-margin-top: 24px;
+    counter-increment: rubrique;
+}
+
+section::before {
+    content: "0" counter(rubrique);
+    display: block;
+    margin-bottom: 18px;
+    color: var(--accent);
+    font-family: Consolas, monospace;
+    font-size: 0.85rem;
+}
+
+section:target {
+    border-color: var(--accent);
+}
+
+/* Fait occuper toute la largeur aux sections projets et contact. */
+#projets,
+#contact,
+#cv {
+    grid-column: 1 / -1;
+}
+
+.aide-cv {
+    margin-bottom: 0;
+}
+
+.liens-cv {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.lien-cv {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    background: var(--accent);
+    border-radius: 50px;
+    color: var(--sur-accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lien-cv:hover {
+    background: var(--accent-survol);
+}
+
+.lien-cv:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Organise les champs du formulaire et met en valeur son bouton d'envoi. */
+.aide-formulaire {
+    margin-bottom: 20px;
+}
+
+.formulaire-contact {
+    display: grid;
+    gap: 16px;
+    max-width: 720px;
+}
+
+.champ-contact {
+    display: grid;
+    gap: 6px;
+    color: var(--texte);
+    font-weight: 600;
+}
+
+.champ-contact input,
+.champ-contact textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--fond);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+    color: var(--texte);
+    font: inherit;
+}
+
+.champ-contact textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.champ-contact input:focus-visible,
+.champ-contact textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.bouton-contact {
+    justify-self: start;
+    padding: 11px 20px;
+    background: var(--accent);
+    border: 0;
+    border-radius: 50px;
+    color: var(--sur-accent);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.bouton-contact:hover {
+    background: var(--accent-survol);
+}
+
+.bouton-contact:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+.email-contact {
+    margin-top: 20px;
+}
+
+#a-propos {
+    background: var(--fond-apropos);
+    border-color: var(--bordure-apropos);
+}
+
+/* Met en forme les titres et les informations du projet. */
+h2 {
+    margin: 0 0 14px;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+}
+
+h3 {
+    margin: 22px 0 10px;
+    font-size: 1.15rem;
+}
+
+.projet-technos {
+    margin: 0 0 14px;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Présente chaque projet dans une carte. */
+.carte-projet {
+    min-height: 280px;
+    padding: 28px;
+    background: var(--fond);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    animation: apparition-projet 0.25s ease;
+}
+
+.carte-projet + .carte-projet {
+    margin-top: 18px;
+}
+
+.carte-projet[hidden],
+.bouton-theme[hidden],
+.commandes-carrousel[hidden] {
+    display: none;
+}
+
+/* Aligne le titre, les technologies et le statut d'un projet. */
+.entete-projet {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.entete-projet .projet-technos {
+    margin: 0;
+}
+
+.carte-projet h3 {
+    margin: 22px 0 14px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+}
+
+.carte-projet > p {
+    max-width: 72ch;
+}
+
+/* Signale visuellement le statut de chaque projet. */
+.statut-projet {
+    padding: 4px 12px;
+    background: var(--fond-badge);
+    border: 1px solid var(--bordure-badge);
+    border-radius: 50px;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.statut-projet.en-cours {
+    background: var(--fond-en-cours);
+    border-color: var(--bordure-en-cours);
+    color: var(--texte-en-cours);
+}
+
+/* Organise les boutons, le compteur et les points du carrousel. */
+.commandes-carrousel {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.fleche-projet {
+    width: 44px;
+    height: 44px;
+    background: var(--fond);
+    border: 1px solid var(--bordure);
+    border-radius: 50%;
+    color: var(--texte);
+    font: inherit;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.fleche-projet:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--sur-accent);
+}
+
+.position-carrousel {
+    text-align: center;
+}
+
+#compteur-projets {
+    font-size: 0.8rem;
+}
+
+.points-carrousel {
+    display: flex;
+    justify-content: center;
+}
+
+.point-projet {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.point-projet::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: var(--secondaire);
+    border-radius: 50px;
+}
+
+.point-projet[aria-current="true"]::before {
+    width: 24px;
+    background: var(--accent);
+}
+
+.carrousel:focus-visible,
+.fleche-projet:focus-visible,
+.point-projet:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Anime l'apparition d'une carte de projet. */
+@keyframes apparition-projet {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+p {
+    margin: 0;
+    color: var(--secondaire);
+}
+
+/* Affiche les compétences sous forme de badges. */
+#competences ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#competences li {
+    padding: 8px 18px;
+    background: var(--fond-badge);
+    border: 1px solid var(--bordure-badge);
+    border-radius: 10px;
+    color: var(--accent);
+}
+
+/* Définit l'apparence et le focus des liens. */
+a {
+    color: var(--accent);
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Centre le pied de page et le compteur de visites. */
+footer {
+    padding: 28px 24px;
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.compteur-visites {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 24px;
+    font-size: 0.8rem;
+}
+
+.compteur-visites[hidden] {
+    display: none;
+}
+
+.compteur-visites svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+}
+
+.compteur-visites strong {
+    color: var(--accent);
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Anime les éléments lorsqu'ils deviennent visibles à l'écran. */
+.element-entree {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delai-entree, 0ms);
+}
+
+.element-entree.est-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.element-entree:focus-within,
+.element-entree:target {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+/* Adapte la mise en page aux écrans étroits. */
+@media (max-width: 760px) {
+    header {
+        padding-top: 96px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 24px;
+    }
+
+    nav a {
+        padding: 10px 15px;
+    }
+
+    .carte-projet {
+        min-height: 0;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 88px 16px 28px;
+    }
+
+    .bouton-theme {
+        top: 12px;
+        right: 16px;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 10px 8px;
+        text-align: center;
+    }
+
+    main {
+        gap: 14px;
+        padding: 0 16px;
+        margin-bottom: 40px;
+    }
+
+    section {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .carte-projet {
+        padding: 18px;
+    }
+
+    .commandes-carrousel {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 6px;
+    }
+
+    footer {
+        padding: 24px 16px;
+    }
+}
+
+/* Réduit ou désactive les animations selon la préférence système. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    nav a {
+        transition: none;
+    }
+
+    .carte-projet {
+        animation: none;
+    }
+
+    .bouton-theme,
+    .theme-icones::before {
+        transition: none;
+    }
+
+    .element-entree {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
