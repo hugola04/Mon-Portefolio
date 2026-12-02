@@ -1,0 +1,457 @@
+body.cv-page {
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.cv-page[data-mode="serieux"] {
+    color-scheme: light;
+    --fond: #eef2f8;
+    --carte: #ffffff;
+    --texte: #1b2638;
+    --secondaire: #59677b;
+    --accent: #4567d5;
+    --bordure: #d7dfed;
+    --sur-accent: #ffffff;
+    --accent-survol: #3554ba;
+    --ombre-bouton: 0 12px 32px rgb(25 43 77 / 8%);
+}
+
+body.cv-page[data-mode="gamifie"] {
+    color-scheme: dark;
+    --fond: #0b1019;
+    --carte: #141d2a;
+    --texte: #f3f5f7;
+    --secondaire: #aab6c6;
+    --accent: #f2c35d;
+    --bordure: #34445a;
+    --sur-accent: #111722;
+    --accent-survol: #ffda7d;
+    --ombre-bouton: 0 12px 32px rgb(0 0 0 / 28%);
+}
+
+.cv-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px 24px;
+}
+
+.cv-header-inner {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(24px, 5vw, 56px);
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 28px;
+    box-shadow: var(--ombre-bouton);
+}
+
+.cv-header-inner::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 100%;
+    background: var(--accent);
+    content: "";
+}
+
+.retour-portfolio {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    margin-bottom: 32px;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.retour-portfolio:hover,
+.pied-cv a:hover {
+    text-decoration: underline;
+}
+
+.surtitre-cv {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cv-header h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    letter-spacing: -0.07em;
+}
+
+.cv-header h1::after {
+    content: "";
+}
+
+.cv-sous-titre {
+    max-width: 60ch;
+    margin-top: 12px;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.badges-profil,
+.liste-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.badges-profil span,
+.liste-tags li {
+    padding: 7px 12px;
+    background: color-mix(in srgb, var(--accent) 12%, var(--carte));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--bordure));
+    border-radius: 999px;
+    color: var(--texte);
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.navigation-cv {
+    margin-top: 28px;
+}
+
+.navigation-cv a {
+    min-height: 44px;
+    padding: 9px 16px;
+}
+
+.page-cv {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 64px;
+    padding: 0 24px;
+}
+
+.page-cv section {
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    counter-increment: none;
+}
+
+.page-cv section::before {
+    display: none;
+}
+
+.mode-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 28px;
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    box-shadow: var(--ombre-bouton);
+}
+
+.mode-panel h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+}
+
+.mode-panel .surtitre-cv {
+    margin-bottom: 6px;
+}
+
+.mode-panel > div > p:last-child {
+    max-width: 60ch;
+}
+
+.controle-mode {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    color: var(--texte);
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.controle-mode input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.piste-interrupteur {
+    position: relative;
+    width: 52px;
+    height: 30px;
+    flex: 0 0 auto;
+    background: var(--bordure);
+    border: 1px solid var(--bordure);
+    border-radius: 999px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.piste-interrupteur::after {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: var(--carte);
+    border-radius: 50%;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 20%);
+    content: "";
+    transition: transform 0.2s;
+}
+
+.controle-mode input:checked + .piste-interrupteur {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.controle-mode input:checked + .piste-interrupteur::after {
+    background: var(--sur-accent);
+    transform: translateX(22px);
+}
+
+.controle-mode input:focus-visible + .piste-interrupteur {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.grille-cv {
+    display: grid;
+    grid-template-columns: minmax(230px, 0.72fr) minmax(0, 1.5fr);
+    align-items: start;
+    gap: 20px;
+}
+
+.colonne-laterale,
+.colonne-principale {
+    display: grid;
+    min-width: 0;
+    gap: 18px;
+}
+
+.carte-cv,
+.carte-profil {
+    background: var(--carte);
+    border: 1px solid var(--bordure);
+    border-radius: 18px;
+    box-shadow: var(--ombre-bouton);
+}
+
+.carte-cv {
+    overflow: hidden;
+}
+
+.carte-cv summary {
+    display: flex;
+    min-height: 62px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 20px;
+    color: var(--texte);
+    font-size: 1.05rem;
+    font-weight: 750;
+    cursor: pointer;
+    list-style: none;
+}
+
+.carte-cv summary::-webkit-details-marker {
+    display: none;
+}
+
+.carte-cv summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -4px;
+}
+
+.chevron-rubrique {
+    width: 11px;
+    height: 11px;
+    flex: 0 0 auto;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg) translateY(-3px);
+    transition: transform 0.2s;
+}
+
+.carte-cv[open] .chevron-rubrique {
+    transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.contenu-carte {
+    padding: 0 20px 20px;
+    animation: cv-deploiement 0.22s ease-out;
+}
+
+.liste-contact,
+.liste-simple,
+.liste-taches {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--secondaire);
+}
+
+.liste-contact {
+    padding: 0;
+    list-style: none;
+}
+
+.liste-contact li + li,
+.liste-simple li + li,
+.liste-taches li + li {
+    margin-top: 9px;
+}
+
+.liste-contact a {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+.carte-profil {
+    padding: 24px;
+    border-left: 4px solid var(--accent);
+}
+
+.carte-profil > p:last-child {
+    max-width: 75ch;
+}
+
+.entree-parcours + .entree-parcours {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid var(--bordure);
+}
+
+.date-parcours {
+    margin-bottom: 5px;
+    color: var(--accent);
+    font-size: 0.83rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.entree-parcours h3 {
+    margin: 0 0 8px;
+    color: var(--texte);
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+
+.entree-parcours > p:last-child {
+    margin-top: 5px;
+}
+
+.pied-cv {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 18px;
+}
+
+.pied-cv a {
+    color: var(--accent);
+    font-weight: 650;
+}
+
+@keyframes cv-deploiement {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 760px) {
+    .grille-cv {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .colonne-laterale {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mode-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .cv-header {
+        padding: 16px 16px 14px;
+    }
+
+    .cv-header-inner {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .retour-portfolio {
+        margin-bottom: 22px;
+    }
+
+    .page-cv {
+        gap: 14px;
+        margin-bottom: 40px;
+        padding: 0 16px;
+    }
+
+    .mode-panel {
+        padding: 20px;
+    }
+
+    .colonne-laterale {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .colonne-principale {
+        gap: 14px;
+    }
+
+    .carte-cv summary {
+        padding: 15px 16px;
+    }
+
+    .contenu-carte {
+        padding: 0 16px 18px;
+    }
+
+    .carte-profil {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.cv-page,
+    .piste-interrupteur,
+    .piste-interrupteur::after,
+    .chevron-rubrique {
+        transition: none;
+    }
+
+    .contenu-carte {
+        animation: none;
+    }
+}

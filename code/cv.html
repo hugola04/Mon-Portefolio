@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez le CV interactif de Hugo Laude, en version classique ou gamifiée.">
+    <title>CV de Hugo Laude</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./cv.css">
+</head>
+<body class="cv-page" data-mode="serieux">
+    <header class="cv-header">
+        <div class="cv-header-inner">
+            <a class="retour-portfolio" href="./index.html">← Retour au portfolio</a>
+            <p class="surtitre-cv">Curriculum vitae</p>
+            <h1>Hugo Laude</h1>
+            <p class="cv-sous-titre"
+               data-serieux="Étudiant en Bachelor Informatique • Recherche un emploi étudiant"
+               data-gamifie="Joueur 01 • Étudiant en Bachelor Informatique">
+                Étudiant en Bachelor Informatique • Recherche un emploi étudiant
+            </p>
+            <div class="badges-profil" aria-label="Informations principales">
+                <span data-serieux="Permis B" data-gamifie="Mobilité : Permis B">Permis B</span>
+                <span data-serieux="Véhiculé" data-gamifie="Véhicule disponible">Véhiculé</span>
+                <span data-serieux="Esprit d’équipe" data-gamifie="Compétence : Esprit d’équipe">Esprit d’équipe</span>
+            </div>
+            <nav class="navigation-cv" aria-label="Navigation du CV">
+                <a href="#profil">Profil</a>
+                <a href="#experiences">Expériences</a>
+                <a href="#formation">Formation</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-cv">
+        <section class="mode-panel" aria-labelledby="titre-mode">
+            <div>
+                <p class="surtitre-cv">À toi de choisir</p>
+                <h2 id="titre-mode"
+                    data-serieux="Une présentation claire et professionnelle"
+                    data-gamifie="Une fiche de personnage interactive">
+                    Une présentation claire et professionnelle
+                </h2>
+                <p data-serieux="Le contenu reste le même ; seule sa présentation change."
+                   data-gamifie="Même parcours, nouvelle ambiance. Déplie les rubriques pour explorer mon profil.">
+                    Le contenu reste le même ; seule sa présentation change.
+                </p>
+            </div>
+            <label class="controle-mode">
+                <span>Sérieux</span>
+                <input id="interrupteur-mode" type="checkbox" role="switch"
+                       aria-label="Basculer entre le CV sérieux et le CV gamifié">
+                <span class="piste-interrupteur" aria-hidden="true"></span>
+                <span>Gamifié</span>
+            </label>
+        </section>
+
+        <div class="grille-cv">
+            <aside class="colonne-laterale" aria-label="Coordonnées et compétences">
+                <section class="rubrique-cv">
+                    <details class="carte-cv" open>
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Contact"
+                                  data-gamifie="Coordonnées du joueur">Contact</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <ul class="liste-contact">
+                                <li><a href="tel:+33695321886">06 95 32 18 86</a></li>
+                                <li><a href="mailto:laude.hugo.hl@gmail.com">laude.hugo.hl@gmail.com</a></li>
+                                <li><span data-serieux="Permis B, véhiculé"
+                                          data-gamifie="Mobilité débloquée : permis B, véhiculé">Permis B, véhiculé</span></li>
+                            </ul>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="rubrique-cv">
+                    <details class="carte-cv" open>
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Compétences"
+                                  data-gamifie="Compétences du joueur">Compétences</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <ul class="liste-tags">
+                                <li>Gestion de projet</li>
+                                <li>Collaboration</li>
+                                <li>Innovations informatiques</li>
+                                <li>Esprit logique</li>
+                                <li>Recherche de solutions</li>
+                                <li>Apprentissage rapide</li>
+                            </ul>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="rubrique-cv">
+                    <details class="carte-cv">
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Langues"
+                                  data-gamifie="Langues maîtrisées">Langues</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <ul class="liste-simple">
+                                <li>Français — langue maternelle</li>
+                                <li>Anglais — niveau B1 (intermédiaire)</li>
+                            </ul>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="rubrique-cv">
+                    <details class="carte-cv">
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Centres d’intérêt"
+                                  data-gamifie="Activités annexes">Centres d’intérêt</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <ul class="liste-tags">
+                                <li>Informatique</li>
+                                <li>VTT</li>
+                                <li>Musculation</li>
+                                <li>Bricolage</li>
+                            </ul>
+                        </div>
+                    </details>
+                </section>
+            </aside>
+
+            <div class="colonne-principale">
+                <section class="rubrique-cv" id="profil">
+                    <div class="carte-profil">
+                        <p class="surtitre-cv"
+                           data-serieux="Profil professionnel"
+                           data-gamifie="Profil du joueur">Profil professionnel</p>
+                        <p data-serieux="Étudiant souriant, motivé et véhiculé, avec un bon esprit d’équipe. Dynamique et capable de m’adapter rapidement à de nouveaux environnements de travail, je sais collaborer efficacement et mobiliser mes compétences acquises lors de stages et de projets académiques."
+                           data-gamifie="Étudiant souriant, motivé et véhiculé, avec un bon esprit d’équipe. Dynamique et capable de m’adapter rapidement à de nouveaux environnements de travail, je sais collaborer efficacement et mobiliser mes compétences acquises lors de stages et de projets académiques.">
+                            Étudiant souriant, motivé et véhiculé, avec un bon esprit d’équipe. Dynamique et capable de m’adapter rapidement à de nouveaux environnements de travail, je sais collaborer efficacement et mobiliser mes compétences acquises lors de stages et de projets académiques.
+                        </p>
+                    </div>
+                </section>
+
+                <section class="rubrique-cv" id="experiences">
+                    <details class="carte-cv" open>
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Expériences professionnelles"
+                                  data-gamifie="Missions accomplies">Expériences professionnelles</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <article class="entree-parcours">
+                                <p class="date-parcours"
+                                   data-serieux="Juin 2024 • Stage d’une semaine"
+                                   data-gamifie="Mission 02 • Juin 2024 • Durée : une semaine">Juin 2024 • Stage d’une semaine</p>
+                                <h3 data-serieux="TRIS — Valorisation et recyclage de matériel informatique"
+                                    data-gamifie="Mission 02 — Valorisation et recyclage informatique">
+                                    TRIS — Valorisation et recyclage de matériel informatique
+                                </h3>
+                                <ul class="liste-taches">
+                                    <li>Sélection et répartition du matériel informatique pour optimiser l’utilisation des ressources disponibles.</li>
+                                    <li>Diagnostic et dépannage d’ordinateurs afin de garantir leur fonctionnement et la satisfaction des utilisateurs.</li>
+                                    <li>Prospection de clientèle ciblée pour développer le portefeuille clients et renforcer la présence sur le marché.</li>
+                                </ul>
+                            </article>
+
+                            <article class="entree-parcours">
+                                <p class="date-parcours"
+                                   data-serieux="Juin 2023 • Stage d’une semaine"
+                                   data-gamifie="Mission 01 • Juin 2023 • Durée : une semaine">Juin 2023 • Stage d’une semaine</p>
+                                <h3 data-serieux="Free — Opérateur mobile"
+                                    data-gamifie="Mission 01 — Free, opérateur mobile">Free — Opérateur mobile</h3>
+                                <ul class="liste-taches">
+                                    <li>Gestion des tickets de support pour assurer une résolution rapide des problèmes.</li>
+                                    <li>Coordination des opérations logistiques pour optimiser le flux de travail.</li>
+                                    <li>Utilisation d’un logiciel de montage vidéo pour produire des contenus de qualité.</li>
+                                </ul>
+                            </article>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="rubrique-cv" id="formation">
+                    <details class="carte-cv" open>
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Formation"
+                                  data-gamifie="Quêtes de formation">Formation</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <article class="entree-parcours">
+                                <p class="date-parcours"
+                                   data-serieux="Septembre 2026 – aujourd’hui"
+                                   data-gamifie="Quête en cours • Depuis septembre 2026">Septembre 2026 – aujourd’hui</p>
+                                <h3>Ynov Campus Nantes</h3>
+                                <p>Bachelor Informatique</p>
+                            </article>
+                            <article class="entree-parcours">
+                                <p class="date-parcours"
+                                   data-serieux="Septembre 2023 – juillet 2026"
+                                   data-gamifie="Étape validée • Septembre 2023 – juillet 2026">Septembre 2023 – juillet 2026</p>
+                                <h3>Lycée Joubert-Émilien Maillard — Ancenis</h3>
+                                <p>Terminale STI2D — mention assez bien</p>
+                            </article>
+                        </div>
+                    </details>
+                </section>
+
+                <section class="rubrique-cv">
+                    <details class="carte-cv">
+                        <summary>
+                            <span class="titre-rubrique"
+                                  data-serieux="Points forts"
+                                  data-gamifie="Succès débloqués">Points forts</span>
+                            <span class="chevron-rubrique" aria-hidden="true"></span>
+                        </summary>
+                        <div class="contenu-carte">
+                            <ul class="liste-taches">
+                                <li>Première expérience en support informatique.</li>
+                                <li>Diagnostic et dépannage de matériel.</li>
+                                <li>Travail en équipe et coordination.</li>
+                                <li>Formation STI2D validée.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pied-cv">
+        <p>Hugo Laude • Curriculum vitae</p>
+        <a href="./index.html">Retour au portfolio</a>
+    </footer>
+    <script src="./cv.js"></script>
+</body>
+</html>

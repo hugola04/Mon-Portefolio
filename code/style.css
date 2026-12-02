@@ -193,16 +193,6 @@ nav a:hover {
     border-color: var(--accent);
 }
 
-nav a:last-child {
-    background: var(--accent);
-    color: var(--sur-accent);
-    font-weight: 700;
-}
-
-nav a:last-child:hover {
-    background: var(--accent-survol);
-}
-
 /* Organise le contenu principal en deux colonnes de sections. */
 main {
     max-width: 1100px;
@@ -246,14 +236,7 @@ section:target {
 }
 
 .aide-cv {
-    margin-bottom: 0;
-}
-
-.liens-cv {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
+    margin-bottom: 16px;
 }
 
 .lien-cv {
